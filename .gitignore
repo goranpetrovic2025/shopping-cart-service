@@ -1,0 +1,65 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Logs ###
+*.log
+logs/
+spring.log
+
+### OS Files ###
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+### Environment Variables ###
+.env
+.env.local
+.env.*.local
+
+### Application Properties (if contains secrets) ###
+# Uncomment if you have sensitive data in these files
+# application-local.properties
+# application-dev.properties
+# application-prod.properties
+
+### Test Coverage Reports ###
+*.exec
+.jacoco/
+
+### Temporary Files ###
+*.tmp
+*.bak
+*.class

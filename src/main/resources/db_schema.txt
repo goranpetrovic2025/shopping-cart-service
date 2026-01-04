@@ -1,0 +1,40 @@
+
+    create table cart_items (
+        id uuid not null,
+        action enum ('ADD','DELETE','MODIFY') not null,
+        offer_id varchar(255) not null,
+        cart_id uuid not null,
+        price_id uuid not null,
+        primary key (id)
+    )
+    create table carts (
+        id uuid not null,
+        created_at timestamp(6),
+        customer_id varchar(255) not null,
+        status enum ('CHECKED_OUT','EVICTED','OPEN') not null,
+        updated_at timestamp(6),
+        primary key (id)
+    ) 
+    create table prices (
+        price_type varchar(31) not null check ((price_type in ('ONE_TIME','RECURRING'))),
+        id uuid not null,
+        amount numeric(38,2) not null,
+        recurrence_period integer,
+        recurrence_unit enum ('DAYS','MONTHS','YEARS'),
+        primary key (id)
+    )
+    alter table if exists cart_items 
+       drop constraint if exists UKn0gwo5su4d8l4h03pn7neixr6
+
+    alter table if exists cart_items 
+       add constraint UKn0gwo5su4d8l4h03pn7neixr6 unique (price_id)
+
+    alter table if exists cart_items 
+       add constraint FKpcttvuq4mxppo8sxggjtn5i2c 
+       foreign key (cart_id) 
+       references carts
+
+    alter table if exists cart_items 
+       add constraint FKspmmld67x43rlwo1w3acy937p 
+       foreign key (price_id) 
+       references prices
