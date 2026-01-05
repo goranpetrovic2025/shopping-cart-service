@@ -10,8 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-// The Cart entity manages the lifecycle of items. 
-// It uses CascadeType.ALL to ensure items are saved/deleted when the cart is modified.
 @Entity
 @Table(name = "carts")
 @Getter
@@ -33,7 +31,7 @@ public class Cart {
     @Column(nullable = false)
     private CartStatus status;
 
-    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true) // items are saved/deleted when the cart is modified.
     @Builder.Default
     private List<CartItem> items = new ArrayList<>();
 
@@ -54,7 +52,6 @@ public class Cart {
         this.updatedAt = LocalDateTime.now();
     }
     
-    // Domain helper methods to maintain consistency
     public void addItem(CartItem item) {
         items.add(item);
         item.setCart(this);

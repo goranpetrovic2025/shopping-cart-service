@@ -63,7 +63,7 @@ public class CartServiceImpl implements CartService {
         // Add to Cart (uses the helper method in domain to set relationships)
         cart.addItem(item);
 
-        // Save & Return updated cart
+        // Save and Return updated cart
         Cart savedCart = cartRepository.save(cart);
         log.debug("Item added successfully to cart: {}", cart.getId());
         return cartMapper.toCartDto(savedCart);
@@ -72,6 +72,7 @@ public class CartServiceImpl implements CartService {
     @Override
     @Transactional
     public CartDto removeItem(String customerId, UUID itemId) {
+    	log.info("Removing for customer: {}, item with itemId: {}", customerId, itemId);
         Cart cart = cartRepository.findByCustomerIdAndStatus(customerId, CartStatus.OPEN)
                 .orElseThrow(() -> new CartNotFoundException("No active cart found for customer: " + customerId));
 
@@ -94,6 +95,7 @@ public class CartServiceImpl implements CartService {
     @Override
     @Transactional
     public void evictCart(String customerId) {
+    	log.info("Evicting a cart for customer: {}", customerId);
         cartRepository.findByCustomerIdAndStatus(customerId, CartStatus.OPEN)
                 .ifPresent(cart -> {
                     cart.setStatus(CartStatus.EVICTED);
@@ -104,6 +106,7 @@ public class CartServiceImpl implements CartService {
     @Override
     @Transactional
     public CheckoutResponse checkout(String customerId) {
+    	log.info("Check out cart for customer: {}", customerId);
         Cart cart = cartRepository.findByCustomerIdAndStatus(customerId, CartStatus.OPEN)
                 .orElseThrow(() -> new CartNotFoundException("Active cart not found for customer: " + customerId));
 

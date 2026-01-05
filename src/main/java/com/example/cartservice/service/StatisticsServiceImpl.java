@@ -29,10 +29,10 @@ public class StatisticsServiceImpl implements StatisticsService {
             throw new InvalidDateRangeException("Start date cannot be after end date");
         }
 
-        // set start of the 'fromDate' day (00:00:00)
+        // set start of the 'fromDate' day
         LocalDateTime startDateTime = fromDate.atStartOfDay();
 
-        // set end of the 'toDate' day (23:59:59.999999999)
+        // set end of the 'toDate' day
         LocalDateTime endDateTime = toDate.atTime(23, 59, 59, 999999999);
 
         return cartRepository.countSoldItemsByOfferAndAction(

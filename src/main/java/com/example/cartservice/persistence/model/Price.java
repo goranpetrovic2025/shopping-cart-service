@@ -10,7 +10,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "prices")
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE) // We use to store both price types in one table called prices
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE) // store both price types in one table called prices
 @DiscriminatorColumn(name = "price_type", discriminatorType = DiscriminatorType.STRING) // A discriminator column price_type distinguishes them
 @Getter
 @Setter

@@ -13,7 +13,6 @@ import org.hibernate.annotations.UuidGenerator;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-// This represents a line item. Note the @ManyToOne back to Cart.
 public class CartItem {
 
 	@Id

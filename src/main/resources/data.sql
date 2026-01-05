@@ -19,11 +19,11 @@ INSERT INTO cart_items (id, cart_id, price_id, offer_id, action)
 VALUES ('b0a80121-7ac0-4b1a-8123-4e7890123002', 'c0a80121-7ac0-4b1a-8123-4e7890123456', 'a0a80121-7ac0-4b1a-8123-4e7890123999', 'offerRadio', 'ADD');
 
 -- 4. Records for Statistics - customer2
---INSERT INTO carts (id, customer_id, status, created_at, updated_at) 
---VALUES ('c0a80121-0000-0000-0000-000000000000', 'customer2', 'CHECKED_OUT', '2023-10-01 10:00:00', '2023-10-01 10:30:00');
---
---INSERT INTO prices (id, price_type, amount) 
---VALUES ('a0a80121-0000-0000-0000-000000000000', 'ONE_TIME', 50.00);
---
---INSERT INTO cart_items (id, cart_id, price_id, offer_id, action) 
---VALUES ('b0a80121-0000-0000-0000-000000000000', 'c0a80121-0000-0000-0000-000000000000', 'a0a80121-0000-0000-0000-000000000000', 'offerTv', 'ADD');
+INSERT INTO carts (id, customer_id, status, created_at, updated_at) 
+VALUES ('c0a80121-0000-0000-0000-000000000000', 'customer2', 'CHECKED_OUT', '2023-10-01 10:00:00', '2023-10-01 10:30:00');
+
+INSERT INTO prices (id, price_type, amount) 
+VALUES ('a0a80121-0000-0000-0000-000000000000', 'ONE_TIME', 50.00);
+
+INSERT INTO cart_items (id, cart_id, price_id, offer_id, action) 
+VALUES ('b0a80121-0000-0000-0000-000000000000', 'c0a80121-0000-0000-0000-000000000000', 'a0a80121-0000-0000-0000-000000000000', 'offerTv', 'ADD');
