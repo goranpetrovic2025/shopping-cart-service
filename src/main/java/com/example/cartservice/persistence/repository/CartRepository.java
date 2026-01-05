@@ -16,46 +16,13 @@ import com.example.cartservice.persistence.model.CartStatus;
 @Repository
 public interface CartRepository extends JpaRepository<Cart, UUID> {
 
-	// -------------------------------------------------------------------------
-    // 1. Core Business Logic Methods
-    // -------------------------------------------------------------------------
-
-    /**
-     * Finds the single active (OPEN) cart for a specific customer.
-     * Used heavily by getCart(), addItem(), removeItem(), checkout().
-     *
-     * @param customerId The unique ID of the customer
-     * @param status     The status we are looking for (usually OPEN)
-     * @return An Optional containing the cart if found
-     */
+	// Finds the single active (OPEN) cart for a specific customer
     Optional<Cart> findByCustomerIdAndStatus(String customerId, CartStatus status);
     
-    /**
-     * Optional: Helper to check if a customer already has an active cart
-     * without fetching the entire object (useful for validation).
-     */
+    // Helper to check if a customer already has an active cart
     boolean existsByCustomerIdAndStatus(String customerId, CartStatus status);
-    
-    // -------------------------------------------------------------------------
-    // 2. Statistics & Reporting (The Assignment Requirement)
-    // -------------------------------------------------------------------------
 
-    /**
-     * Fulfills the requirement: "Provide statistics on how many offers of a 
-     * particular id and action were sold in a particular period"
-     *
-     * Logic:
-     * - "Sold" means the Cart is in 'CHECKED_OUT' status.
-     * - We join CartItem (i) with Cart (c).
-     * - We filter by the specific offerId and ActionType.
-     * - We filter by the checkout timestamp (c.updatedAt) within the given range.
-     *
-     * @param offerId Identifier of the offer (e.g., "PHILLIPS-TV-55")
-     * @param action  The action performed (ADD, MODIFY, DELETE)
-     * @param start   Start date-time of the period (inclusive)
-     * @param end     End date-time of the period (inclusive)
-     * @return Count of items matching the criteria
-     */
+    // statistics on how many offers of a particular id and action were sold in a particular period
     @Query("""
         SELECT COUNT(i) 
         FROM CartItem i 

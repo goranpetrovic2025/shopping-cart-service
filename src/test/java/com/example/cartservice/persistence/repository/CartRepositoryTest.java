@@ -115,7 +115,7 @@ class CartRepositoryTest {
     // ====================
 
     @Nested
-    @DisplayName("existsByCustomerIdAndStatus() Tests")
+    @DisplayName("cartExistsByCustomerIdAndStatus() Tests")
     class ExistsByCustomerIdAndStatusTests {
 
         @Test

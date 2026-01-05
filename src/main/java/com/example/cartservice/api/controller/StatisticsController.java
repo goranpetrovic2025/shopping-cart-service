@@ -27,7 +27,7 @@ public class StatisticsController {
     public ResponseEntity<Long> getOfferStatistics(
             @RequestParam String offerId,
             @RequestParam ActionType action,
-            @Parameter(description = "Start date (YYYY-MM-DD)", example = "2025-01-01")
+            @Parameter(description = "Start date (YYYY-MM-DD)", example = "2023-01-01")
             @RequestParam LocalDate from,
             @Parameter(description = "End date (YYYY-MM-DD)", example = "2026-01-01")
             @RequestParam LocalDate to) {

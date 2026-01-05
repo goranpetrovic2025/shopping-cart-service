@@ -16,8 +16,7 @@ import com.example.cartservice.persistence.model.OneTimePrice;
 import com.example.cartservice.persistence.model.Price;
 import com.example.cartservice.persistence.model.RecurringPrice;
 
-//Don't clutter your service with DTO conversion logic. 
-// Use a dedicated mapper component. Ideally, use MapStruct, but here is a simple manual one for clarity.
+// I did not want to clutter service with DTO conversion logic so I created this mapper. 
 @Component
 public class CartMapper {
 

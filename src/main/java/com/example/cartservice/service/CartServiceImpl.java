@@ -28,9 +28,6 @@ import com.example.cartservice.service.mapper.CartMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
-//Transactional Consistency: Uses @Transactional to ensure cart state changes (like checkout) are atomic.
-//Defensive Coding: Throws clear exceptions (CartNotFoundException) instead of returning nulls.
-//Encapsulated Logic: The service handles the complex business rules (like Price factory logic and Cart item management), keeping the Controller "dumb."
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -53,20 +50,20 @@ public class CartServiceImpl implements CartService {
         Cart cart = getOrCreateCart(customerId);
         validateCartStatus(cart);
 
-        // 1. Convert DTO price to Domain price
+        // Convert DTO price to Domain price
         Price price = createPriceFromDto(request.price());
 
-        // 2. Create Item
+        // Create Item
         CartItem item = CartItem.builder()
                 .offerId(request.offerId())
                 .action(request.action())
                 .price(price)
                 .build();
 
-        // 3. Add to Cart (uses the helper method in domain to set relationships)
+        // Add to Cart (uses the helper method in domain to set relationships)
         cart.addItem(item);
 
-        // 4. Save & Return
+        // Save & Return updated cart
         Cart savedCart = cartRepository.save(cart);
         log.debug("Item added successfully to cart: {}", cart.getId());
         return cartMapper.toCartDto(savedCart);
@@ -93,8 +90,7 @@ public class CartServiceImpl implements CartService {
         return cartMapper.toCartDto(cart);
     }
 
-    // clear items if "evict" means delete data,
-    // but keeping them with EVICTED status is better for analytics.
+    // changing cart to EVICTED status is better for future analytics.
     @Override
     @Transactional
     public void evictCart(String customerId) {
@@ -115,12 +111,8 @@ public class CartServiceImpl implements CartService {
             throw new EmptyCartException("Cannot checkout an empty cart");
         }
 
-        // 1. Transition State
         cart.setStatus(CartStatus.CHECKED_OUT);
         cartRepository.save(cart);
-
-        // 2. (Real World) Here you would publish an event like "OrderPlacedEvent"
-        // or call an Order Service.
 
         return new CheckoutResponse(
                 cart.getId(),

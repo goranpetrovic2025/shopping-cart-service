@@ -10,13 +10,12 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "prices")
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "price_type", discriminatorType = DiscriminatorType.STRING)
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE) // We use to store both price types in one table called prices
+@DiscriminatorColumn(name = "price_type", discriminatorType = DiscriminatorType.STRING) // A discriminator column price_type distinguishes them
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-// We use @Inheritance(strategy = InheritanceType.SINGLE_TABLE) to store both price types in one table called prices. A discriminator column price_type distinguishes them
 public abstract class Price {
 
     @Id
@@ -28,9 +27,4 @@ public abstract class Price {
     @Column(nullable = false)
     private BigDecimal amount;
     
-    // Manual protected constructor for child classes
-//    protected Price(UUID id, BigDecimal amount) {
-//        this.id = id;
-//        this.amount = amount;
-//    }
 }
